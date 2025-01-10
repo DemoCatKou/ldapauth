@@ -51,7 +51,7 @@ function showReLoginToast(){
                 useUserStore()
                     .logOut()
                     .then(() => {
-                        location.href = '/index';
+                        location.href = '/';
                     });
             })
             .catch(() => {

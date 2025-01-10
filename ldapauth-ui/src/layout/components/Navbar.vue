@@ -7,12 +7,10 @@
 
     <div class="right-menu">
       <template v-if="appStore.device !== 'mobile'">
-        <header-search id="header-search" class="right-menu-item"/>
         <screenfull id="screenfull" class="right-menu-item hover-effect"/>
         <el-tooltip :content="t('navbar.language')" effect="dark" placement="bottom">
           <language class="right-menu-item hover-effect"></language>
         </el-tooltip>
-        <size-select id="size-select" class="right-menu-item hover-effect"/>
       </template>
       <div class="avatar-container">
         <el-dropdown @command="handleCommand" class="right-menu-item hover-effect" trigger="click">
