@@ -175,10 +175,8 @@ function onNextReset() {
         } else {
           proxy.$modal.msgError(res.message);
         }
-      })
-      .catch((error) => {
-      });
-  active.value = 3;
+      }).catch((error) => {
+  });
 }
 
 function confirm() {
