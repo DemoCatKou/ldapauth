@@ -1,9 +1,8 @@
 <template>
   <div class="forgot">
     <div class="forget-content">
-      <el-form ref="forgotForm" :model="form" :rules="forgotRules" class="forgot-form">
-        <h2 style="margin-top: 0;"> {{ t('forgot.title') }}</h2>
-        <div v-if="active === 1" style="width: 410px">
+      <el-form ref="forgotForm" v-if="active === 1"  :model="form" :rules="forgotRules" class="forgot-form">
+        <h3 style="margin-top: 0;"> {{ t('forgot.title') }}</h3>
           <el-form-item prop="mobile">
             <el-input :prefix-icon="Cellphone" :placeholder="t('user.placeholder.mobile')"
                       size="large"
@@ -19,53 +18,45 @@
               </template>
             </el-input>
           </el-form-item>
-        </div>
-        <div v-if="active === 3" style="width: 410px">
-          <el-form :rules="passwordRules" :model="newPwdForm" ref="passwordForm" label-width="100px">
-            <div style="text-align: center;margin-bottom: 30px">{{ t('forgot.setNew') }}</div>
-            <el-form-item :label="t('forgot.new')" prop="password" style="margin-bottom: 30px">
-              <el-input v-model="newPwdForm.password" show-password>
-              </el-input>
-            </el-form-item>
-            <el-form-item :label="t('forgot.confirmNew')" prop="confirmPassword" style="margin-bottom: 25px">
-              <el-input v-model="newPwdForm.confirmPassword" show-password>
-              </el-input>
-            </el-form-item>
-          </el-form>
-        </div>
-        <div class="forgot-footer">
-          <div>
-            <el-button type="primary"
+      </el-form>
+      <el-form v-if="active === 3" :rules="passwordRules" :model="newPwdForm" ref="passwordForm" class="forgot-form">
+        <h3 style="margin-top: 0;"> {{ t('forgot.setNew') }}</h3>
+        <el-form-item prop="password" style="margin-bottom: 30px">
+          <el-input v-model="newPwdForm.password"  size="large":placeholder="t('forgot.new')" show-password>
+          </el-input>
+        </el-form-item>
+        <el-form-item prop="confirmPassword" >
+          <el-input v-model="newPwdForm.confirmPassword" size="large" :placeholder="t('forgot.confirmNew')"  show-password>
+          </el-input>
+        </el-form-item>
+      </el-form>
+      <div class="subTtn">
+        <el-button type="primary"
                        v-if="active === 1"
                        @click="onNextReset"
                        style="width: 100px"
                        class="button-account">{{ t('forgot.next') }}
-            </el-button>
-            <el-button type="primary" v-if="active === 3"
+        </el-button>
+        <el-button type="primary" v-if="active === 3"
                        @click="confirm"
                        class="button-account"
                        style="width:100px">
               {{ t('text.submit') }}
-            </el-button>
-          </div>
-          <el-button class="button-account"
-                     @click="backToLogin"
-                     style="width: 100px">
-            {{ t('forgot.back') }}
-          </el-button>
+        </el-button>
+        <el-button class="button-account"
+                   @click="backToLogin"
+                   style="width: 100px;float: right;">
+          {{ t('forgot.back') }}
+        </el-button>
+        <div style="margin-top: 20px;line-height: 26px" v-show="active === 1">
+          <el-row>
+            {{ t('forgot.mobileTi1') }}
+          </el-row>
+          <el-row class="mt5">
+            {{ t('forgot.mobileTip2') }}
+          </el-row>
         </div>
-
-        <el-form-item>
-          <div style="width: 410px;margin-top: 20px;line-height: 26px" v-show="active === 1">
-            <el-row>
-              {{ t('forgot.mobileTi1') }}
-            </el-row>
-            <el-row class="mt5">
-              {{ t('forgot.mobileTip2') }}
-            </el-row>
-          </div>
-        </el-form-item>
-      </el-form>
+      </div>
     </div>
   </div>
 </template>
@@ -142,7 +133,6 @@ function startCountdown() {
 
 function sendCode() {
   let fields = ['mobile']
-
   validateFields(proxy, fields, 'forgotForm').then((valid) => {
     if (valid) {
       let params = {
@@ -188,6 +178,7 @@ function onNextReset() {
       })
       .catch((error) => {
       });
+  active.value = 3;
 }
 
 function confirm() {
@@ -231,7 +222,7 @@ function equalToPassword(rule, value, callback) {
   if (value === '') {
     callback(new Error(t('forgot.pwdAgainInput')));
   } else if (newPwdForm.value.password !== value) {
-    callback(new Error('forgot.notSame'));
+    callback(new Error(t('forgot.notSame')));
   } else {
     callback();
   }
@@ -255,19 +246,18 @@ passwordPolicy();
 
 
 .forget-content {
-  width: 90%;
-  display: flex;
+  width: 650px;
   justify-content: center;
+  border: 1px #e0e0e0 solid;
+  border-radius: 4px;
+  box-shadow: -3px -3px 20px 5px rgba(222, 222, 222, 0.2);
 }
 
 .forgot-form {
-  box-shadow: 3px 3px 30px 0 rgba(0, 0, 0, 0.16);
   border-radius: 8px;
-  padding: 32px 36px 36px;
-  background-color: #FFFFFF;
+  padding: 25px 25px 5px 25px;
   position: relative;
   color: #333333;
-
   .send-btn {
     color: #333333;
   }
@@ -284,5 +274,43 @@ passwordPolicy();
 .button-account {
   height: 36px;
   padding: 0;
+}
+.subTtn{
+  padding: 0 25px;
+  font-size: 14px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+/* 针对宽度为768px或更小的设备 */
+@media (max-width: 768px) {
+  html{
+    overflow: hidden;
+  }
+  body{
+    overflow: hidden;
+  }
+
+  .forgot .forget-content {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+  }
+  .forget-content {
+    border-radius: 35px;
+    padding: 25px 25px 5px 25px;
+    height: 100%;
+    width: 100%;
+    margin-top: 150px;
+    overflow: hidden;
+  }
+  .forgot-form {
+    padding: 25px 25px 5px 25px;
+    border-radius: 8px;
+    position: relative;
+    color: #333333;
+    width: 100%;
+  }
+
 }
 </style>

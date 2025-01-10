@@ -535,8 +535,8 @@ export default {
       "mobileOtp": "请输入短信验证码"
     },
     "setNew": "设置新密码",
-    "new": "新密码",
-    "confirmNew": "确认新密码",
+    "new": "请输入新密码",
+    "confirmNew": "请输入确认新密码",
     "next": "下一步",
     "back": "返回登录",
     "mobileTi1": "1. 接收验证码的手机号为您账号中绑定的安全手机号。",

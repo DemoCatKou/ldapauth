@@ -1,18 +1,17 @@
 <template>
   <div class="app-container">
-      <el-row :gutter="10">
-        <el-col v-for="(item, colIndex) in appList" :span="4" :key="item.id" style="margin-bottom: 10px">
-          <el-card style="height: 180px;" shadow="hover" @click.native="onAuth(item.id)">
-
-            <div style="display: flex;justify-content: center;align-items: center;height: 100%;flex-direction: column">
-              <p style="text-align: center">
-                <img class="appListimage" :src="privateImage(item.icon)" alt=""/>
-              </p>
-              <p style="text-align: center">{{ item.appName }}</p>
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
+    <div class="app_d">
+      <div class="appitem" v-for="(item, colIndex) in appList" :span="4" :key="item.id">
+        <el-card class="sd" shadow="hover" @click.native="onAuth(item.id)" >
+          <div class="item">
+            <p style="text-align: center">
+              <img class="appListimage" :src="privateImage(item.icon)" alt=""/>
+            </p>
+            <p style="text-align: center">{{ item.appName }}</p>
+          </div>
+        </el-card>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -74,5 +73,37 @@ loadApps();
 }
 .app-content {
   padding: 20px;
+}
+.app_d{
+  width: 100%;
+}
+.sd{
+  height: 180px;
+  width: 100%;
+}
+.appitem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-direction: column;
+  width: 18%;
+  margin: 1%;
+  float: left;
+  cursor: pointer;
+}
+/* 针对宽度为768px或更小的设备 */
+@media (max-width: 768px) {
+  .appitem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    flex-direction: column;
+    width: 48%;
+    margin: 1%;
+    float: left;
+    cursor: pointer;
+  }
 }
 </style>

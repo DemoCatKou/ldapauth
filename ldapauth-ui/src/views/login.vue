@@ -34,6 +34,7 @@
               type="password"
               size="large"
               auto-complete="off"
+              show-password
               :placeholder="t('login.password')"
               @keyup.enter="handleLogin"
           >
@@ -431,4 +432,40 @@ getCookie();
   }
 }
 
+
+/* 针对宽度为768px或更小的设备 */
+@media (max-width: 768px) {
+  html{
+    overflow: hidden;
+  }
+  body{
+    overflow: hidden;
+  }
+  .login .left {
+    display: none;
+  }
+  .login .rigjt {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .login-form {
+    border-radius: 35px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px 25px 5px 25px;
+    height: 100%;
+    margin-top: 150px;
+    overflow: hidden;
+  }
+  .lang{
+    position: absolute;
+    z-index: 999;
+    right: 10px;
+    top: 10px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+}
 </style>
