@@ -110,14 +110,13 @@
 
         <el-table v-loading="loading" :data="userList" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="50" align="center"/>
-          <el-table-column :label="t('user.username')" align="center" prop="username" min-width="110" :show-overflow-tooltip="true"/>
-          <el-table-column :label="t('user.displayName')" align="center" prop="displayName" min-width="90" :show-overflow-tooltip="true"/>
-          <el-table-column :label="t('user.mobile')" align="center" prop="mobile" min-width="80" :show-overflow-tooltip="true"/>
-          <el-table-column :label="t('user.email')" align="center" prop="email"
+          <el-table-column :label="t('user.username')" align="left" prop="username" min-width="110" :show-overflow-tooltip="true"/>
+          <el-table-column :label="t('user.displayName')" align="left" prop="displayName" min-width="90" :show-overflow-tooltip="true"/>
+          <el-table-column :label="t('user.mobile')" align="left" prop="mobile" min-width="80" :show-overflow-tooltip="true"/>
+          <el-table-column :label="t('user.email')" align="left" prop="email"
                            :show-overflow-tooltip="true" min-width="105"/>
           <el-table-column :label="t('user.belong')" align="center" prop="departmentNamePath"
                            :show-overflow-tooltip="true" min-width="110"/>
-          <el-table-column label="DN" prop="ldapDn" :show-overflow-tooltip="true" />
           <el-table-column prop="object_from" :label="t('org.from')" align="center" min-width="60">
             <template #default="scope">
               <dict-tag :options="sys_data_object_from" :value="scope.row.objectFrom" />
