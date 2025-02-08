@@ -5,6 +5,7 @@ import com.ldapauth.authn.web.AuthorizationUtils;
 import com.ldapauth.persistence.service.GroupAppsService;
 import com.ldapauth.pojo.dto.GroupAppsQueryDTO;
 import com.ldapauth.pojo.dto.IdsDTO;
+import com.ldapauth.pojo.entity.GroupApps;
 import com.ldapauth.pojo.entity.UserInfo;
 import com.ldapauth.pojo.vo.GroupAppsVO;
 import com.ldapauth.pojo.vo.Result;
@@ -24,6 +25,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotEmpty;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * @author Shi.bl
@@ -45,10 +48,14 @@ public class GroupsAppsController {
 	@ApiResponse(responseCode = "200", description = "成功")
 	@GetMapping(value = { "/fetch" }, produces = {MediaType.APPLICATION_JSON_VALUE})
 	@ResponseBody
-	public Result<Page<GroupAppsVO>> fetchAuthList(@ParameterObject @Validated(value = QueryGroup.class) GroupAppsQueryDTO queryDTO) {
+	public Result fetchAuthList(@ParameterObject @Validated(value = QueryGroup.class) GroupAppsQueryDTO queryDTO) {
 		log.debug("-fetch:{}",queryDTO);
+		if (Objects.nonNull(queryDTO.getType()) && queryDTO.getType().equalsIgnoreCase("all")) {
+			return Result.success(groupAppsService.fetchAuthAll());
+		}
 		return Result.success(groupAppsService.fetch(queryDTO));
 	}
+
 
 
 	@Operation(summary = "添加授权", description = "返回结果", security = {@SecurityRequirement(name = "Authorization")})

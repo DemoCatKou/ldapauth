@@ -22,6 +22,7 @@ public class GroupAppsQueryDTO extends PageQueryDTO {
 	@Schema(name = "appName", description = "应用名称")
 	String appName;
 
-
+	@Schema(name = "type", description = "page=分页 all=全部")
+	String type;
 
 }

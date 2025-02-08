@@ -1,5 +1,6 @@
 package com.ldapauth.persistence.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -44,6 +45,13 @@ public class GroupAppsServicempl extends ServiceImpl<GroupAppsMapper, GroupApps>
     public Page<GroupAppsVO> fetch(GroupAppsQueryDTO queryDTO) {
         return groupAppsMapper.fetchList(queryDTO.build(),queryDTO);
     }
+
+    @Override
+    public List<GroupAppsVO> fetchAuthAll() {
+        List<GroupApps> list = super.list();
+        return BeanUtil.copyToList(list,GroupAppsVO.class);
+    }
+
     @Override
     public boolean authApps(IdsDTO idsDTO, Long createdBy, Date createdTime) {
         List<GroupApps> batchData = new ArrayList<>();

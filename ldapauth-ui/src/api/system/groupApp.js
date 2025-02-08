@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询角色列表
+// 分页查询已授权列表
 export function fetchAuth(query) {
   return request({
     url: '/groups/apps/fetch',

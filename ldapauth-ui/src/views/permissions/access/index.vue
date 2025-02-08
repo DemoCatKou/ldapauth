@@ -63,18 +63,23 @@
          @pagination="getList"
       />
       <!-- 添加或修改分组配置对话框 -->
-      <el-dialog :title="title" v-model="open" width="80%" append-to-body>
+      <el-dialog :title="title" v-model="open" width="800px" append-to-body>
          <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-           <el-form-item :label="t('permissions.access.label.groupName')" prop="ids">
-             <el-checkbox-group v-model="form.ids">
-               <el-checkbox :label="item.name" :value="item.id" :title="item.name" :disabled="item.status == 1"
-                            v-for="item in allGroupData" border style="width: 200px;margin-bottom: 10px;" />
-             </el-checkbox-group>
+           <el-form-item :label="t('permissions.access.label.groupName')" prop="authGroupId">
+             <el-select v-model="form.authGroupId"  @change="selectChange" clearable>
+               <el-option
+                   v-for="item in allGroupData"
+                   :key="item.id"
+                   :disabled="item.status == 1"
+                   :label="item.name"
+                   :value="item.id"
+               />
+             </el-select>
            </el-form-item>
            <el-form-item :label="t('permissions.access.label.appName')"  prop="targetIds">
-             <el-checkbox-group v-model="form.targetIds">
-               <el-checkbox :label="item.appName" :value="item.id" :title="item.appName" :disabled="item.status == 1"
-                            v-for="item in allAppsData" border  style="width: 200px;margin-bottom: 10px;" />
+             <el-checkbox-group v-model="form.targetIds" style="width: 100%;">
+               <el-checkbox :label="item.appName" :value="item.id" :title="item.appName" :disabled="item.status == 1 || authCheackData[item.id]"
+                            v-for="item in allAppsData" border  style="width:25%;margin-bottom: 10px;" />
              </el-checkbox-group>
            </el-form-item>
          </el-form>
@@ -106,7 +111,7 @@ const { sys_normal_disable ,sys_data_object_from} = proxy.useDict("sys_normal_di
 const allGroupData = ref([]);
 //全部应用
 const allAppsData = ref([]);
-
+const authAll = ref([]);
 const list = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -115,10 +120,11 @@ const ids = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const authCheackData = ref({});
 const title = ref("");
-
 const data = reactive({
   form: {
+    authGroupId: undefined,
     ids: [],
     targetIds: []
   },
@@ -129,7 +135,7 @@ const data = reactive({
     groupName: undefined
   },
   rules: {
-    ids: [{ required: true, message: t('permissions.access.rules.groupName'), trigger: "blur" }],
+    authGroupId: [{ required: true, message: t('permissions.access.rules.groupName'), trigger: "blur" }],
     targetIds: [{ required: true, message: t('permissions.access.rules.appName'), trigger: "blur" }],
   },
 });
@@ -146,6 +152,28 @@ function getList() {
       total.value = res.data.total;
     }
   });
+}
+
+function getAllAuthList(){
+  let params = {
+    type: "all"
+  }
+  fetchAuth(params).then(res => {
+    if (res.success) {
+      authAll.value = res.data;
+    }
+  });
+}
+
+function selectChange(groupId) {
+  authCheackData.value = {};
+  form.value.targetIds = [];
+  for (let item of authAll.value) {
+    if (groupId === item.groupId) {
+      form.value.targetIds.push(item.appId);
+      authCheackData.value[item.appId] = true;
+    }
+  }
 }
 
 /** 查询全部分组 */
@@ -210,6 +238,7 @@ function reset() {
 function handleAdd() {
   getGroupALL();
   getAppsAll();
+  getAllAuthList();
   reset();
   open.value = true;
   title.value = t('permissions.access.button.add');
@@ -221,6 +250,8 @@ function handleAdd() {
 function submitForm() {
   proxy.$refs["formRef"].validate(valid => {
     if (valid) {
+      form.value.ids = [];
+      form.value.ids.push(form.value.authGroupId)
       authData(form.value).then(res => {
         if (res.success) {
           proxy.$modal.msgSuccess(t('permissions.access.message.success'));

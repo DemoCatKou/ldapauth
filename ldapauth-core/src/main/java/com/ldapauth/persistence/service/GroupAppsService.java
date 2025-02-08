@@ -8,6 +8,7 @@ import com.ldapauth.pojo.entity.GroupApps;
 import com.ldapauth.pojo.vo.GroupAppsVO;
 
 import java.util.Date;
+import java.util.List;
 
 public interface GroupAppsService extends IService<GroupApps> {
 
@@ -18,6 +19,9 @@ public interface GroupAppsService extends IService<GroupApps> {
      * @return
      */
     Page<GroupAppsVO> fetch(GroupAppsQueryDTO queryDTO);
+
+    List<GroupAppsVO> fetchAuthAll();
+
 
     /**
      * 授权分组和应用
