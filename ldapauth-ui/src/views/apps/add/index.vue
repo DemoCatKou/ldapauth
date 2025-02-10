@@ -21,16 +21,17 @@
 
 
         <el-table :data="appList">
-          <el-table-column prop="templateName" :label="t('apps.add.label.templateName')" align="center" width="300" :show-overflow-tooltip="true"/>
+          <el-table-column prop="templateName" :label="t('apps.add.label.templateName')" align="left" width="300" :show-overflow-tooltip="true"/>
           <el-table-column :label="t('apps.add.label.protocol')" align="center" width="150" >
             <template #default="scope">
               <el-tag v-if="scope.row.protocol == 0" type="info">OIDC</el-tag>
               <el-tag v-if="scope.row.protocol == 1" type="info">SAML</el-tag>
               <el-tag v-if="scope.row.protocol == 2" type="info">JWT</el-tag>
               <el-tag v-if="scope.row.protocol == 3" type="info">CAS</el-tag>
+              <el-tag v-if="scope.row.protocol == 4" type="info">OTHER</el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="description" :label="t('apps.add.label.description')" align="center" />
+          <el-table-column prop="description" :label="t('apps.add.label.description')" align="left" />
           <el-table-column :label="t('text.action')" align="center" width="100" fixed="right">
             <template #default="scope">
               <el-button
