@@ -105,6 +105,7 @@ public class LogoutEndpoint {
 			logoutUrl.append("?")
 				.append("redirect_uri=").append(redirect_uri);
 		}
+		request.getSession().invalidate();
 		ModelAndView modelAndView=new ModelAndView("redirect");
 		modelAndView.addObject("redirect_uri", logoutUrl);
 		return modelAndView;
