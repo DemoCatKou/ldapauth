@@ -68,6 +68,11 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/force/logout',
+    component: () => import('@/views/forcelogout'),
+    hidden: true
+  },
+  {
     path: '',
     component: Layout,
     redirect: '/index',

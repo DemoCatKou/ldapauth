@@ -11,7 +11,7 @@ import usePermissionStore from '@/store/modules/permission'
 
 NProgress.configure({showSpinner: false});
 
-const whiteList = ['/login', '/register','/callback', '/forgot'];
+const whiteList = ['/login', '/register','/callback', '/forgot','/force/logout'];
 
 router.beforeEach((to, from, next) => {
     NProgress.start()

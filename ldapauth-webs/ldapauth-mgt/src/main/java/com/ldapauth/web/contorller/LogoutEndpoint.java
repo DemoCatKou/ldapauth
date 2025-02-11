@@ -51,7 +51,7 @@ public class LogoutEndpoint {
 	@Operation(summary = "前端注销接口", description = "前端注销接口",method="POST")
 	@PostMapping(value={"/logout"}, produces = {MediaType.APPLICATION_JSON_VALUE})
 	@ResponseBody
- 	public Result<String> logout(){
+ 	public Result<String> logout(HttpServletRequest request){
 		SignPrincipal signPrincipal = AuthorizationUtils.getPrincipal();
 		String sessionId = signPrincipal.getSession().getId();
  		Session session = sessionManager.get(sessionId);
@@ -81,8 +81,8 @@ public class LogoutEndpoint {
 			historyLogin.setCreateTime(new Date());
 			//insert
 			loginLogService.save(historyLogin);
-
 		}
+		request.getSession().invalidate();
  		return Result.success("注销成功");
  	}
 	/**
@@ -98,9 +98,9 @@ public class LogoutEndpoint {
  				@RequestParam(value = "redirect_uri",required = false) String redirect_uri
  				){
 		log.debug("/force/logout invalidate http Session id {}",request.getSession().getId());
-		request.getSession().invalidate();
+
 		StringBuffer logoutUrl = new StringBuffer("");
-		logoutUrl.append(applicationConfig.getFrontendUri()).append("/logout");
+		logoutUrl.append(applicationConfig.getFrontendUri()).append("/console/force/logout");
 		if(StringUtils.isNotBlank(redirect_uri)) {
 			logoutUrl.append("?")
 				.append("redirect_uri=").append(redirect_uri);
