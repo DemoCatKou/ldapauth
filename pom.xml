@@ -19,8 +19,8 @@
 		<module>ldapauth-core</module>
 		<module>ldapauth-synchronizers</module>
 		<module>ldapauth-protocols</module>
-		<module>ldapauth-protocols-demo</module>
-		<module>ldapauth-webs</module>
+		<module>ldapauth-demo</module>
+		<module>ldapauth-web</module>
 	</modules>
 
 	<properties>
@@ -105,11 +105,6 @@
 		<caffeine.version>2.9.3</caffeine.version>
 		<mybatis.version>3.5.11</mybatis.version>
 		<mybatisspring.version>2.0.7</mybatisspring.version>
-		<!--SAML-->
-		<opensaml.version>2.6.6</opensaml.version>
-		<openws.version>1.5.6</openws.version>
-		<xmltooling.version>1.4.6</xmltooling.version>
-		<javasupport.version>7.5.1</javasupport.version>
 		<!--others-->
 		<thymeleaf.version>3.0.15.RELEASE</thymeleaf.version>
 		<springbootadmin.version>2.7.3</springbootadmin.version>

@@ -22,9 +22,7 @@ import com.ldapauth.persistence.service.ClientService;
 import com.ldapauth.pojo.dto.*;
 import com.ldapauth.pojo.entity.client.Client;
 import com.ldapauth.pojo.entity.client.details.ClientCASDetails;
-import com.ldapauth.pojo.entity.client.details.ClientJWTDetails;
 import com.ldapauth.pojo.entity.client.details.ClientOIDCDetails;
-import com.ldapauth.pojo.entity.client.details.ClientSAMLDetails;
 import com.ldapauth.pojo.vo.Result;
 import com.nimbusds.jose.JWEAlgorithm;
 import com.nimbusds.jose.JWSAlgorithm;
@@ -56,13 +54,7 @@ import java.util.*;
 public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> implements ClientService {
     @Autowired
     ClientOIDCDetailsMapper appsOidcDetailsMapper;
-
-    @Autowired
-    ClientSAMLDetailsMapper appsSamlDetailsMapper;
-
-    @Autowired
-    ClientJWTDetailsMapper appsJwtDetailsMapper;
-
+    
     @Autowired
     ClientCASDetailsMapper appsCasDetailsMapper;
 
@@ -203,221 +195,6 @@ public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> impleme
 
     @Transactional(isolation = Isolation.READ_COMMITTED,rollbackFor = Exception.class)
     @Override
-    public Result<String> samlCreate(AppsSamlDTO dto) {
-        //SignedPrincipal signedPrincipal = AuthorizationUtils.getCurrentUser();
-        LambdaQueryWrapper<Client> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppName,dto.getApp().getAppName());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        List list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用名称已重复");
-        }
-        queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppCode,dto.getApp().getAppCode());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用编码已重复");
-        }
-        Client app = BeanUtil.copyProperties(dto.getApp(), Client.class);
-        //app.setInstId(signedPrincipal.getInstId());
-        app.setProtocol(1);
-        //生成clientId和密钥
-        buildClient(app);
-        encodeSecret(app);
-        super.save(app);
-        ClientSAMLDetails details = BeanUtil.copyProperties(dto.getDetails(), ClientSAMLDetails.class);
-        if (StringUtils.isNotEmpty(dto.getDetails().getB64Encoder())) {
-            String b64Encoder = dto.getDetails().getB64Encoder();
-            try {
-                X509Certificate trustCert = X509CertUtils.loadCertFromB64Encoded(b64Encoder);
-                if(Objects.nonNull(trustCert)) {
-                    details.setTrustCert(trustCert);
-                    KeyStore keyStore = KeyStoreUtil.clone(keyStoreLoader.getKeyStore(), keyStoreLoader.getKeystorePassword());
-                    KeyStore trustKeyStore = null;
-                    if (StringUtils.isNotEmpty(details.getEntityId())) {
-                        trustKeyStore = KeyStoreUtil.importTrustCertificate(keyStore, details.getTrustCert(), details.getEntityId());
-                    } else {
-                        trustKeyStore = KeyStoreUtil.importTrustCertificate(keyStore, details.getTrustCert());
-                    }
-                    byte[] keyStoreByte = KeyStoreUtil.keyStore2Bytes(trustKeyStore, keyStoreLoader.getKeystorePassword());
-                    // store KeyStore content
-                    details.setKeystore(keyStoreByte);
-                }
-            } catch (Exception e){
-                log.error("error",e);
-                throw new BusinessException(400,"无法解析元数据文件");
-            }
-        }
-        details.setAppId(app.getId());
-        details.setStatus(app.getStatus());
-        //details.setInstId(signedPrincipal.getInstId());
-        appsSamlDetailsMapper.insert(details);
-
-        //details.setDeviceType(app.getDeviceType());
-
-        //String value = ObjectTransformer.serialize(details);
-        //RedisUtils.setCacheObject((IDPCacheConstants.SAML_CACHE_PREFIX + details.getAppId()),value,Duration.ofDays(7));
-        return Result.success("新增成功");
-    }
-
-    @Transactional(isolation = Isolation.READ_COMMITTED,rollbackFor = Exception.class)
-    @Override
-    public Result<String> samlUpdate(AppsSamlDTO dto) {
-        //SignedPrincipal signedPrincipal = AuthorizationUtils.getCurrentUser();
-        LambdaQueryWrapper<Client> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppName,dto.getApp().getAppName());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        //排除当前ID
-        queryWrapper.notIn(Client::getId,dto.getApp().getId());
-        List list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用名称已重复");
-        }
-        queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.notIn(Client::getId,dto.getApp().getId());
-        queryWrapper.eq(Client::getAppCode,dto.getApp().getAppCode());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用编码已重复");
-        }
-        Client app = BeanUtil.copyProperties(dto.getApp(), Client.class);
-        app.setProtocol(1);
-        encodeSecret(app);
-        super.updateById(app);
-        ClientSAMLDetails details = BeanUtil.copyProperties(dto.getDetails(), ClientSAMLDetails.class);
-
-        if (StringUtils.isNotEmpty(dto.getDetails().getB64Encoder())) {
-            String b64Encoder = dto.getDetails().getB64Encoder();
-            try {
-                X509Certificate trustCert = X509CertUtils.loadCertFromB64Encoded(b64Encoder);
-                if(Objects.nonNull(trustCert)) {
-                    details.setTrustCert(trustCert);
-                    KeyStore keyStore = KeyStoreUtil.clone(keyStoreLoader.getKeyStore(), keyStoreLoader.getKeystorePassword());
-                    KeyStore trustKeyStore = null;
-                    if (StringUtils.isNotEmpty(details.getEntityId())) {
-                        trustKeyStore = KeyStoreUtil.importTrustCertificate(keyStore, details.getTrustCert(), details.getEntityId());
-                    } else {
-                        trustKeyStore = KeyStoreUtil.importTrustCertificate(keyStore, details.getTrustCert());
-                    }
-                    byte[] keyStoreByte = KeyStoreUtil.keyStore2Bytes(trustKeyStore, keyStoreLoader.getKeystorePassword());
-                    // store KeyStore content
-                    details.setKeystore(keyStoreByte);
-                }
-            }catch (Exception e){
-                throw new BusinessException(400,"无法解析元数据文件");
-            }
-        }
-        details.setAppId(app.getId());
-        details.setStatus(app.getStatus());
-        //details.setInstId(signedPrincipal.getInstId());
-
-        LambdaQueryWrapper<ClientSAMLDetails> updateWrapper = new LambdaQueryWrapper<>();
-        updateWrapper.eq(ClientSAMLDetails::getAppId,app.getId());
-        //updateWrapper.eq(AppsSamlDetails::getInstId,app.getInstId());
-        appsSamlDetailsMapper.update(details,updateWrapper);
-        //details.setDeviceType(app.getDeviceType());
-        //String value = ObjectTransformer.serialize(details);
-        //RedisUtils.setCacheObject((IDPCacheConstants.SAML_CACHE_PREFIX + details.getAppId()),value,Duration.ofDays(7));
-        return Result.success("修改成功");
-    }
-
-    @Transactional(isolation = Isolation.READ_COMMITTED,rollbackFor = Exception.class)
-    @Override
-    public Result<String> jwtCreate(AppsJwtDTO dto) {
-        //SignedPrincipal signedPrincipal = AuthorizationUtils.getCurrentUser();
-        LambdaQueryWrapper<Client> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppName,dto.getApp().getAppName());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        List list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用名称已重复");
-        }
-        queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppCode,dto.getApp().getAppCode());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用编码已重复");
-        }
-        Client app = BeanUtil.copyProperties(dto.getApp(), Client.class);
-        //app.setInstId(signedPrincipal.getInstId());
-        app.setProtocol(2);
-        //生成clientId和密钥
-        buildClient(app);
-        encodeSecret(app);
-        super.save(app);
-        ClientJWTDetails details = BeanUtil.copyProperties(dto.getDetails(), ClientJWTDetails.class) ;
-        details.setAppId(app.getId());
-        //details.setInstId(signedPrincipal.getInstId());
-        details.setStatus(app.getStatus());
-        //存在签名
-        if(details.getIsSignature().equalsIgnoreCase(IDPCacheConstants.YES)) {
-            details.setSignatureKey(getSignatureSecret(app.getId(),details.getSignature()));
-        } else {
-            details.setSignatureKey("");
-        }
-        appsJwtDetailsMapper.insert(details);
-        //details.setDeviceType(app.getDeviceType());
-        //RedisUtils.setCacheObject(IDPCacheConstants.JWT_CACHE_PREFIX+app.getId(),details,Duration.ofDays(7));
-        return Result.success("新增成功");
-    }
-
-    @Transactional(isolation = Isolation.READ_COMMITTED,rollbackFor = Exception.class)
-    @Override
-    public Result<String> jwtUpdate(AppsJwtDTO dto) {
-        //SignedPrincipal signedPrincipal = AuthorizationUtils.getCurrentUser();
-        LambdaQueryWrapper<Client> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(Client::getAppName,dto.getApp().getAppName());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        //排除当前ID
-        queryWrapper.notIn(Client::getId,dto.getApp().getId());
-        List list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用名称已重复");
-        }
-        queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.notIn(Client::getId,dto.getApp().getId());
-        queryWrapper.eq(Client::getAppCode,dto.getApp().getAppCode());
-        //queryWrapper.eq(Apps::getInstId,signedPrincipal.getInstId());
-        list = this.list(queryWrapper);
-        if (Objects.nonNull(list) && !list.isEmpty() && list.size()>0) {
-            return Result.failed("应用编码已重复");
-        }
-        Client app = BeanUtil.copyProperties(dto.getApp(), Client.class);
-        app.setProtocol(2);
-        encodeSecret(app);
-        super.updateById(app);
-        ClientJWTDetails details = BeanUtil.copyProperties(dto.getDetails(), ClientJWTDetails.class) ;
-        details.setAppId(app.getId());
-        //details.setInstId(signedPrincipal.getInstId());
-        details.setStatus(app.getStatus());
-
-        LambdaQueryWrapper<ClientJWTDetails> selectLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        selectLambdaQueryWrapper.eq(ClientJWTDetails::getAppId,app.getId());
-        //selectLambdaQueryWrapper.eq(AppsJwtDetails::getInstId,app.getInstId());
-        ClientJWTDetails jwtDetails = appsJwtDetailsMapper.selectOne(selectLambdaQueryWrapper);
-        //存在签名
-         if(details.getIsSignature().equalsIgnoreCase(IDPCacheConstants.YES)) {
-            //更新时判断之前的算法和更新的算法是否一直，一直则不更新签名密钥
-            if(!jwtDetails.getSignature().equalsIgnoreCase(details.getSignature())) {
-                details.setSignatureKey(getSignatureSecret(app.getId(), details.getSignature()));
-            }
-        } else {
-            details.setSignatureKey("");
-        }
-        LambdaQueryWrapper<ClientJWTDetails> updateWrapper = new LambdaQueryWrapper<>();
-        updateWrapper.eq(ClientJWTDetails::getAppId,app.getId());
-        //updateWrapper.eq(AppsJwtDetails::getInstId,app.getInstId());
-        appsJwtDetailsMapper.update(details,updateWrapper);
-        //details.setDeviceType(app.getDeviceType());
-        //RedisUtils.setCacheObject((IDPCacheConstants.JWT_CACHE_PREFIX+app.getId()),details,Duration.ofDays(7));
-        return Result.success("修改成功");
-    }
-
-    @Transactional(isolation = Isolation.READ_COMMITTED,rollbackFor = Exception.class)
-    @Override
     public Result<String> casCreate(AppsCasDTO dto) {
         //SignedPrincipal signedPrincipal = AuthorizationUtils.getCurrentUser();
         LambdaQueryWrapper<Client> queryWrapper = new LambdaQueryWrapper<>();
@@ -510,32 +287,6 @@ public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> impleme
             }
             return Result.success(details);
         }
-        //获取saml扩展配置
-        else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 1) {
-            AppsDetails<ClientSAMLDetails> details = new AppsDetails();
-            details.setApp(app);
-            LambdaQueryWrapper<ClientSAMLDetails> queryWrapper = new LambdaQueryWrapper<>();
-            queryWrapper.eq(ClientSAMLDetails::getAppId,id);
-            //queryWrapper.eq(AppsSamlDetails::getInstId,app.getInstId());
-            ClientSAMLDetails samlDetails = appsSamlDetailsMapper.selectOne(queryWrapper);
-            if (Objects.nonNull(samlDetails)) {
-                details.setDetails(samlDetails);
-            }
-            return Result.success(details);
-        }
-        //获取jwt扩展配置
-        else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 2) {
-            AppsDetails<ClientJWTDetails> details = new AppsDetails();
-            details.setApp(app);
-            LambdaQueryWrapper<ClientJWTDetails> queryWrapper = new LambdaQueryWrapper<>();
-            queryWrapper.eq(ClientJWTDetails::getAppId,id);
-            //queryWrapper.eq(AppsJwtDetails::getInstId,app.getInstId());
-            ClientJWTDetails jwtDetails = appsJwtDetailsMapper.selectOne(queryWrapper);
-            if (Objects.nonNull(jwtDetails)) {
-                details.setDetails(jwtDetails);
-            }
-            return Result.success(details);
-        }
         //获取cas扩展配置
         else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 3) {
             AppsDetails<ClientCASDetails> details = new AppsDetails();
@@ -602,32 +353,6 @@ public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> impleme
                     //details.setDeviceType(app.getDeviceType());
                     //RedisUtils.setCacheObject(IDPCacheConstants.OAUTH_CACHE_PREFIX+app.getClientId(),details,Duration.ofDays(7));
                 }
-                //更新saml扩展配置
-                else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 1) {
-                    LambdaQueryWrapper<ClientSAMLDetails> updateWrapper = new LambdaQueryWrapper<>();
-                    updateWrapper.eq(ClientSAMLDetails::getAppId,id);
-                    //updateWrapper.eq(AppsSamlDetails::getInstId,AuthorizationUtils.getCurrentUser().getInstId());
-                    ClientSAMLDetails details = new ClientSAMLDetails();
-                    details.setStatus(i);
-                    appsSamlDetailsMapper.update(details,updateWrapper);
-                    //details = appsSamlDetailsMapper.selectOne(updateWrapper);
-                    //details.setDeviceType(app.getDeviceType());
-                    //String value = ObjectTransformer.serialize(details);
-                    //RedisUtils.setCacheObject(IDPCacheConstants.SAML_CACHE_PREFIX + id,value,Duration.ofDays(7));
-                }
-                //更新jwt扩展配置
-                else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 2) {
-                    LambdaQueryWrapper<ClientJWTDetails> updateWrapper = new LambdaQueryWrapper<>();
-                    updateWrapper.eq(ClientJWTDetails::getAppId,id);
-                    //updateWrapper.eq(AppsJwtDetails::getInstId,AuthorizationUtils.getCurrentUser().getInstId());
-                    ClientJWTDetails details = new ClientJWTDetails();
-                    details.setStatus(i);
-                    appsJwtDetailsMapper.update(details,updateWrapper);
-                    //details = AppsJwtDetailsMapper.selectOne(updateWrapper);
-                    //details.setDeviceType(app.getDeviceType());
-                    //RedisUtils.setCacheObject(IDPCacheConstants.JWT_CACHE_PREFIX+app.getId(),details,Duration.ofDays(7));
-
-                }
                 //更新cas扩展配置
                 else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 3) {
                     LambdaQueryWrapper<ClientCASDetails> updateWrapper = new LambdaQueryWrapper<>();
@@ -663,22 +388,6 @@ public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> impleme
                 appsOidcDetailsMapper.delete(wrapper);
                 //RedisUtils.deleteObject(IDPCacheConstants.OAUTH_CACHE_PREFIX+app.getClientId());
             }
-            //更新saml扩展配置
-            else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 1) {
-                LambdaQueryWrapper<ClientSAMLDetails> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(ClientSAMLDetails::getAppId,id);
-                //wrapper.eq(AppsSamlDetails::getInstId,AuthorizationUtils.getCurrentUser().getInstId());
-                appsSamlDetailsMapper.delete(wrapper);
-                //RedisUtils.deleteObject(IDPCacheConstants.SAML_CACHE_PREFIX + id);
-            }
-            //更新jwt扩展配置
-            else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 2) {
-                LambdaQueryWrapper<ClientJWTDetails> wrapper = new LambdaQueryWrapper<>();
-                wrapper.eq(ClientJWTDetails::getAppId,id);
-                //wrapper.eq(AppsJwtDetails::getInstId,AuthorizationUtils.getCurrentUser().getInstId());
-                appsJwtDetailsMapper.delete(wrapper);
-                //RedisUtils.deleteObject(IDPCacheConstants.JWT_CACHE_PREFIX+app.getId());
-            }
             //删除cas扩展配置
             else if (Objects.nonNull(app.getProtocol()) && app.getProtocol().intValue() == 3) {
                 LambdaQueryWrapper<ClientCASDetails> wrapper = new LambdaQueryWrapper<>();
@@ -713,13 +422,6 @@ public class ClientServiceImpl extends ServiceImpl<ClientMapper, Client> impleme
            }
         }
         return null;
-    }
-
-    @Override
-    public ClientJWTDetails getAppsJwtDetails(Long appId) {
-        LambdaQueryWrapper<ClientJWTDetails> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(ClientJWTDetails::getAppId,appId);
-        return appsJwtDetailsMapper.selectOne(queryWrapper);
     }
 
     @Override

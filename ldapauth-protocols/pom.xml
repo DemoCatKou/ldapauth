@@ -16,14 +16,6 @@
     <modules>
         <module>ldapauth-protocol-authorize</module>
         <module>ldapauth-protocol-cas</module>
-        <module>ldapauth-protocol-jwt</module>
-        <module>ldapauth-protocol-saml-2.0</module>
         <module>ldapauth-protocol-oauth-2.0</module>
-      <!--
-        <module>ldapauth-protocol-cas</module>
-        <module>ldapauth-protocol-jwt</module>
-        <module>ldapauth-protocol-oauth-2.0</module>
-        <module>ldapauth-protocol-saml-2.0</module>
-        -->
     </modules>
 </project>

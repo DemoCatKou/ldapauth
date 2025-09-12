@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.ldapauth.pojo.dto.*;
 import com.ldapauth.pojo.entity.client.Client;
 import com.ldapauth.pojo.entity.client.details.ClientCASDetails;
-import com.ldapauth.pojo.entity.client.details.ClientJWTDetails;
 import com.ldapauth.pojo.entity.client.details.ClientOIDCDetails;
 import com.ldapauth.pojo.vo.Result;
 
@@ -22,12 +21,6 @@ public interface ClientService extends IService<Client> {
 
     Result<String> oidcCreate(AppsOidcDTO dto);
     Result<String> oidcUpdate(AppsOidcDTO dto);
-
-    Result<String> samlCreate(AppsSamlDTO dto);
-    Result<String> samlUpdate(AppsSamlDTO dto);
-
-    Result<String> jwtCreate(AppsJwtDTO dto);
-    Result<String> jwtUpdate(AppsJwtDTO dto);
 
     Result<String> casCreate(AppsCasDTO dto);
     Result<String> casUpdate(AppsCasDTO dto);
@@ -52,12 +45,6 @@ public interface ClientService extends IService<Client> {
      * @return
      */
     ClientCASDetails getAppDetails(String service, boolean isMach);
-
-    /**
-     * 根据appId获取jwt对象
-     * @return
-     */
-    ClientJWTDetails getAppsJwtDetails(Long appId);
 
     /**
      * 基于client查询应用
