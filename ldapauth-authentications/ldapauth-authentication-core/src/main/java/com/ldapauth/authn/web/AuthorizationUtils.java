@@ -2,8 +2,8 @@ package com.ldapauth.authn.web;
 
 import java.text.ParseException;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.ldapauth.authn.SignPrincipal;
 import org.apache.commons.lang3.StringUtils;

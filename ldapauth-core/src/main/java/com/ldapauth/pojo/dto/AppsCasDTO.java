@@ -3,7 +3,7 @@ package com.ldapauth.pojo.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 /**
  * @Author : 15829 //作者

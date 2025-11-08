@@ -7,7 +7,7 @@ import com.ldapauth.pojo.vo.FileUploadVo;
 import com.ldapauth.pojo.vo.Result;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public interface FileUploadService extends IService<FileUpload> {

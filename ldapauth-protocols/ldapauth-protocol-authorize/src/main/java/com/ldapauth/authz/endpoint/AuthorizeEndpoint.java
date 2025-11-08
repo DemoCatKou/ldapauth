@@ -1,8 +1,8 @@
 package com.ldapauth.authz.endpoint;
 
 import java.util.HashMap;
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.constraints.NotNull;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.constraints.NotNull;
 
 import com.ldapauth.exception.BusinessException;
 import com.ldapauth.pojo.entity.client.Client;

@@ -5,7 +5,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import com.ldapauth.authz.cas.endpoint.ticket.pgt.ProxyGrantingTicket;
 import org.springframework.security.core.Authentication;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
 /**
  * Domain object representing a Service Ticket. A service ticket grants specific

@@ -1,7 +1,7 @@
 package com.ldapauth.autoconfigure;
 
 import java.util.Collections;
-import javax.servlet.Filter;
+import jakarta.servlet.Filter;
 import com.ldapauth.web.WebInstRequestFilter;
 import com.ldapauth.web.WebXssRequestFilter;
 import com.ldapauth.configuration.ApplicationConfig;
@@ -23,7 +23,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 import org.springframework.web.filter.DelegatingFilterProxy;
-import org.springframework.web.multipart.commons.CommonsMultipartResolver;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
@@ -72,13 +72,9 @@ public class MvcAutoConfiguration implements InitializingBean , WebMvcConfigurer
      * @return multipartResolver
      */
     @Bean (name = "multipartResolver")
-    public CommonsMultipartResolver commonsMultipartResolver(
-            @Value("${spring.servlet.multipart.max-file-size:0}") int maxUploadSize)  {
-        _logger.debug("maxUploadSize " + maxUploadSize);
-        CommonsMultipartResolver multipartResolver =
-                new CommonsMultipartResolver();
-        multipartResolver.setMaxUploadSize(maxUploadSize);
-        return multipartResolver;
+    public StandardServletMultipartResolver standardServletMultipartResolver() {
+        _logger.debug("StandardServletMultipartResolver initialized");
+        return new StandardServletMultipartResolver();
     }
 
     /**

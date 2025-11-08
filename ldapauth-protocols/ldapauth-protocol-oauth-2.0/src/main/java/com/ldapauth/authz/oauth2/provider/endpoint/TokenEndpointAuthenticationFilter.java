@@ -5,15 +5,15 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.annotation.WebFilter;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.ldapauth.authn.SignPrincipal;
 import com.ldapauth.authn.web.AuthorizationUtils;
@@ -212,12 +212,10 @@ public class TokenEndpointAuthenticationFilter implements Filter {
 	}
 
 	public Authentication ClientCredentials(HttpServletRequest request, HttpServletResponse response)
-				throws AuthenticationException, IOException, ServletException {
-			if (allowOnlyPost && !"POST".equalsIgnoreCase(request.getMethod())) {
-				throw new HttpRequestMethodNotSupportedException(request.getMethod(), new String[] { "POST","G" });
-			}
-
-			String clientId = request.getParameter(OAuth2Constants.PARAMETER.CLIENT_ID);
+			throws AuthenticationException, IOException, ServletException {
+		if (allowOnlyPost && !"POST".equalsIgnoreCase(request.getMethod())) {
+			throw new HttpRequestMethodNotSupportedException(request.getMethod(), java.util.Arrays.asList("POST", "GET"));
+		}			String clientId = request.getParameter(OAuth2Constants.PARAMETER.CLIENT_ID);
 			String clientSecret = request.getParameter(OAuth2Constants.PARAMETER.CLIENT_SECRET);
 			if (clientId == null) {
 				//for header authorization basic

@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import com.ldapauth.crypto.jose.keystore.JWKSetKeyStore;
 import com.ldapauth.crypto.jwt.encryption.service.JwtEncryptionAndDecryptionService;

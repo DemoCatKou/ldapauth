@@ -17,8 +17,8 @@
 
 package com.ldapauth.authn.support.basic;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.ldapauth.authn.LoginCredential;
 import com.ldapauth.util.AuthorizationHeader;

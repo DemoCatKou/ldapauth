@@ -3,8 +3,8 @@ package com.ldapauth.authz.oauth2.provider.wellknown.endpoint;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.ldapauth.authz.oauth2.common.OAuth2Constants;
 import com.ldapauth.authz.oauth2.domain.ClientDetails;

@@ -6,7 +6,7 @@ import com.ldapauth.validate.EditGroup;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 
 @Schema(name = "ChangeStatusDTO", description = "修改状态入参")

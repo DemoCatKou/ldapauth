@@ -6,8 +6,8 @@ import com.ldapauth.validate.EditGroup;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 
 @Schema(name="SystemsDTO",description ="系统配置修改入参对象" )

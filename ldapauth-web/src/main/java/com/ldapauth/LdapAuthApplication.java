@@ -1,6 +1,6 @@
 package com.ldapauth;
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 
 import cn.hutool.core.io.FileUtil;
 import com.ldapauth.util.SslUtils;

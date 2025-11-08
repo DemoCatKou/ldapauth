@@ -3,7 +3,7 @@
 
 package com.ldapauth.authn.web;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang3.StringUtils;
 import com.ldapauth.authn.jwt.AuthJwt;

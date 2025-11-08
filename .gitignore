@@ -58,3 +58,28 @@ ldapauth-frontend/ldapauth-frontend-mgt/vite.config.js.**
 **/out/*
 
 /任务计划_V240709.xlsx
+
+# 安全：敏感配置文件
+env.conf
+*.conf
+!*.conf.example
+application-prod.properties
+!application-prod.properties.example
+
+# 安全：密钥文件
+*.key
+*.pem
+*.p12
+*.jks
+trustStore
+keystore.*
+
+# 安全：备份文件
+*.backup
+*.bak
+*.old
+
+# 日志和临时文件
+logs/
+*.tmp
+/tmp/

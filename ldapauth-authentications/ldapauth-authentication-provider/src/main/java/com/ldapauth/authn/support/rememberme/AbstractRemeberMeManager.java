@@ -5,8 +5,8 @@ package com.ldapauth.authn.support.rememberme;
 
 import java.text.ParseException;
 import java.util.Date;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.ldapauth.authn.SignPrincipal;
 import com.ldapauth.authn.jwt.AuthTokenService;

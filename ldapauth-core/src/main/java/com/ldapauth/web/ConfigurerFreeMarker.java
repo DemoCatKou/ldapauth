@@ -20,7 +20,7 @@ package com.ldapauth.web;
 import java.io.IOException;
 import java.util.Map;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 import com.ldapauth.web.tag.FreemarkerTag;
 import org.slf4j.Logger;

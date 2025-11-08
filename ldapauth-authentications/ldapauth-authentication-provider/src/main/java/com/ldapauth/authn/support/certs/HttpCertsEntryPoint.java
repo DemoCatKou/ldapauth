@@ -19,8 +19,8 @@ package com.ldapauth.authn.support.certs;
 
 import java.security.cert.X509Certificate;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import com.ldapauth.authn.provider.AbstractAuthenticationProvider;
 import com.ldapauth.authn.support.httpheader.HttpHeaderEntryPoint;
@@ -39,7 +39,7 @@ import org.springframework.web.servlet.AsyncHandlerInterceptor;
 public class HttpCertsEntryPoint  implements AsyncHandlerInterceptor {
 	private static final Logger _logger = LoggerFactory.getLogger(HttpHeaderEntryPoint.class);
 
-	static String CERTIFICATE_ATTRIBUTE = "javax.servlet.request.X509Certificate";
+	static String CERTIFICATE_ATTRIBUTE = "jakarta.servlet.request.X509Certificate";
 	static String PEER_CERTIFICATES_ATTRIBUTE = "javax.net.ssl.peer_certificates";
 
     boolean enable;

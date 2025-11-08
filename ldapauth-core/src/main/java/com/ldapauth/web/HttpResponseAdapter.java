@@ -18,8 +18,8 @@
 package com.ldapauth.web;
 
 import java.io.IOException;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import com.ldapauth.constants.ContentType;
 import org.springframework.stereotype.Component;
 

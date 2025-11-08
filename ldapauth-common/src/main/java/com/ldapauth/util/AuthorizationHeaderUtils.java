@@ -17,7 +17,7 @@
 
 package com.ldapauth.util;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.ldapauth.crypto.Base64Utils;
 

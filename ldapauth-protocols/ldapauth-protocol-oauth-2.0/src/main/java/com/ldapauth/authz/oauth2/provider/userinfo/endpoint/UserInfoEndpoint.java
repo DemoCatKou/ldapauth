@@ -2,8 +2,8 @@ package com.ldapauth.authz.oauth2.provider.userinfo.endpoint;
 
 import java.util.HashMap;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import com.ldapauth.authn.SignPrincipal;
 import com.ldapauth.authz.endpoint.adapter.AbstractAuthorizeAdapter;
 import com.ldapauth.authz.oauth2.domain.ClientDetails;

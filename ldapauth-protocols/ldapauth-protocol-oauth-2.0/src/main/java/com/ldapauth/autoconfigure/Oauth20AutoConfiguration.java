@@ -3,7 +3,7 @@ package com.ldapauth.autoconfigure;
 import java.net.URI;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
-import javax.servlet.Filter;
+import jakarta.servlet.Filter;
 import com.ldapauth.authz.oauth2.common.OAuth2Constants;
 import com.ldapauth.authz.oauth2.provider.ClientDetailsService;
 import com.ldapauth.authz.oauth2.provider.OAuth2UserDetailsService;
